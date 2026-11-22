@@ -903,7 +903,7 @@ footer .disc{margin:10px 0 0;padding-top:9px;border-top:1px solid var(--line-sof
     });
     var fit = rows.filter(function (x) { return x.fit; }).sort(function (a, b) { return b.mid - a.mid; });
     var over = rows.filter(function (x) { return !x.fit; }).sort(function (a, b) { return a.mid - b.mid; });
-    var list = fit.slice(0, 3);
+    var list = fit.slice(0, 6);
     if (list.length < 3) list = list.concat(over.slice(0, 3 - list.length));
 
     var head = anyFit ? '' : '<p class="note" style="margin:0 0 10px">예산 안에 들어오는 84㎡ 단지가 없습니다. 예산에 가장 가까운 순서입니다.</p>';
