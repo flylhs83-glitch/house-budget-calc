@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E2340">
+<meta name="description" content="2026년 11월 대출규제(시가별 6·4·2억 한도, LTV·DSR·스트레스 DSR, HUG 전세금안심대출보증 한도)를 반영해 은행이 깎은 뒤 실제로 쓸 수 있는 내 집 예산과 전세 안전도, 전세·매수 주거비를 계산합니다.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="은행이 깎고 남은 내 진짜 집 예산">
+<meta property="og:description" content="내 현금과 소득으로 은행이 내주는 최대 금액, 병목 규제, 취득세·중개보수, 전세가율 안전도를 한 번에.">
+<title>은행이 깎고 남은 내 진짜 집 예산 | 부동산 알짜 레이더</title>
+<style>
+:root{
+  --navy:#0E2340; --navy-2:#16324F; --ink:#0F1B2D; --muted:#63718A; --muted-2:#7A879B;
+  --line:#E4E9F0; --line-soft:#EFF2F6; --bg:#F3F5F8; --card:#FFFFFF;
+  --emerald:#0E8F6B; --emerald-deep:#0B7A5B; --emerald-soft:#E9F6F1;
+  --amber:#B26A00; --amber-soft:#FDF3E2; --red:#BE3A30; --red-soft:#FBEBE9;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:14px}
+body{margin:0;background:var(--bg);color:var(--ink);line-height:1.45;
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased}
+.wrap{max-width:480px;margin:0 auto;padding:22px 16px 92px}
+.brand{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:10.5px;font-weight:700;letter-spacing:.02em;color:#6B7A8D;min-width:0}
+.brand i{display:block;width:14px;height:2px;background:var(--emerald);border-radius:2px;font-style:normal;flex:0 0 auto}
+.brand .bp{letter-spacing:.14em;color:#5C6B7E}
+.brand .bd{color:#93A0B2;font-weight:600;letter-spacing:.01em}
+h1{font-size:22px;line-height:1.3;letter-spacing:-.025em;margin:9px 0 5px;font-weight:700}
+.sub{font-size:12.5px;color:var(--muted);margin:0 0 18px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin:0 0 14px;
+  background:#E7EBF1;border-radius:13px}
+.seg button{appearance:none;border:0;background:transparent;padding:11px 4px;border-radius:10px;
+  font:inherit;font-size:13px;font-weight:700;color:#5A6879;cursor:pointer}
+.seg button.on{background:#fff;color:var(--navy);box-shadow:0 1px 3px rgba(15,27,45,.09)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 15px;margin-bottom:10px}
+.card>h2{font-size:12.5px;font-weight:700;color:#40506A;letter-spacing:.01em;margin:0 0 13px}
+.card>h2 span{font-weight:600;color:#94A0B2;margin-left:5px;font-size:11.5px}
+.hero{background:var(--navy);border-radius:18px;padding:20px 18px 18px;color:#fff;margin-bottom:11px}
+.hero .lbl{font-size:11.5px;font-weight:600;color:#9FB1C9;letter-spacing:.06em}
+.hero .lbl-note{font-size:10.5px;font-weight:500;color:#8CA0BA;letter-spacing:-.01em;margin:4px 0 0;line-height:1.4}
+.hero .val{font-size:29px;font-weight:700;letter-spacing:-.03em;margin:7px 0 11px;font-variant-numeric:tabular-nums}
+.hero .val small{font-size:17px;font-weight:600;color:#C8D4E3;margin-left:2px}
+.hero .sub2{font-size:12.5px;color:#AEBCCF;margin-top:10px;line-height:1.55}
+.hero .sub2 b{color:#fff;font-weight:600}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;
+  padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.12);color:#fff;letter-spacing:-.01em}
+.pill.ok{background:var(--emerald-deep)}
+.pill.warn{background:#7A5200}
+.pill.bad{background:#8E2B23}
+.field{margin-bottom:12px}
+.field:last-child{margin-bottom:0}
+.fh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px;min-width:0}
+.fh label{font-size:12.5px;font-weight:600;color:#22334B}
+.fh .hint{font-size:11.5px;font-weight:600;color:var(--emerald);font-variant-numeric:tabular-nums}
+.inrow{display:flex;min-width:0;align-items:center;border:1px solid #DCE3EC;border-radius:11px;background:#FBFCFD;padding:0 12px;transition:border-color .15s,box-shadow .15s}
+.inrow:focus-within{border-color:var(--emerald);background:#fff;box-shadow:0 0 0 3px rgba(14,143,107,.08)}
+.inrow input{flex:1;min-width:0;border:0;background:transparent;outline:none;font:inherit;
+  font-size:16px;font-weight:600;color:var(--ink);padding:11px 0;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.inrow .u{font-size:11.5px;color:var(--muted-2);padding-left:8px;white-space:nowrap}
+.chips{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.chips button{appearance:none;border:1px solid #E1E7EF;background:#fff;color:#40506A;font:inherit;
+  font-size:11.5px;font-weight:600;padding:7px 10px;border-radius:9px;cursor:pointer}
+.chips button:active{background:#F1F4F8}
+.chips button.ghost{color:#5F6D82;border-color:transparent;background:#EEF2F7}
+.choice{display:flex;flex-wrap:wrap;gap:6px}
+.choice button{appearance:none;border:1px solid #DCE3EC;background:#fff;color:#40506A;font:inherit;
+  font-size:12px;font-weight:600;padding:12px 11px;border-radius:10px;cursor:pointer;flex:1 1 auto}
+.choice button.on{border-color:var(--navy);background:var(--navy);color:#fff}
+.rate-row{display:flex;align-items:center;gap:12px}
+.rate-row input[type=range]{flex:1;min-width:0;accent-color:var(--emerald);height:28px}
+.rate-val{font-size:13px;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums;min-width:52px;text-align:right}
+.rate-val b{font-size:15px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.two>.field{min-width:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.mini{font-size:11px;font-weight:600;color:var(--emerald);margin:5px 0 0;font-variant-numeric:tabular-nums}
+.mini-note{font-size:10.5px;color:#94A0B2;margin:7px 0 0;line-height:1.5}
+.warn-note{background:var(--amber-soft);color:#8A5A00;border:1px solid #F0DCB8;border-radius:10px;
+  padding:9px 10px;margin:9px 0 0;font-size:11px;line-height:1.55}
+.warn-note b{color:#7A4E00;font-weight:700}
+.fh .hint.mut{color:#8A96A8;font-weight:500}
+.mini.mut{color:#94A0B2}
+details.srcbox{margin-top:2px}
+details.srcbox summary{font-size:11px;font-weight:700;color:#40506A;cursor:pointer;padding:4px 0;list-style:none}
+details.srcbox summary::-webkit-details-marker{display:none}
+details.srcbox summary:before{content:"+ ";color:var(--emerald)}
+details.srcbox[open] summary:before{content:"– "}
+.limits{display:grid;gap:6px}
+.lim{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 11px;border-radius:10px;background:#F6F8FB;font-size:12.5px}
+.lim .lk{color:#55647C;display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.lim .lv{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lim.min{background:var(--emerald-soft);box-shadow:inset 0 0 0 1px #BFE6D8}
+.lim.min .lv{color:var(--emerald-deep)}
+.tag{font-size:10px;font-weight:700;color:var(--emerald-deep);background:#fff;border:1px solid #BFE6D8;border-radius:999px;padding:1px 7px}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 0;border-bottom:1px solid var(--line-soft);font-size:13px}
+.row:last-child{border-bottom:0;padding-bottom:0}
+.row .k{color:var(--muted)}
+.row .v{font-weight:600;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.row.total{border-top:1px solid var(--line);border-bottom:0;margin-top:4px;padding-top:11px}
+.row.total .k{color:#22334B;font-weight:600}
+.row.total .v{color:var(--navy);font-weight:700;font-size:14px}
+.row.em .v{color:var(--emerald-deep)}
+.row.warn .v{color:var(--amber)}
+.row.bad .v{color:var(--red)}
+.note{font-size:11.5px;color:var(--muted);line-height:1.6;margin:10px 0 0}
+.note b{color:#3A4A62;font-weight:600}
+.block{display:none}
+.block.on{display:block}
+.row.block.on{display:flex}
+.cx{padding:12px 0;border-bottom:1px solid var(--line-soft)}
+.cx:last-child{border-bottom:0;padding-bottom:0}
+.cx:first-child{padding-top:0}
+.cx-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.cx-name{font-size:13px;font-weight:700;color:#16263D;letter-spacing:-.01em}
+.cx-area{font-size:11px;color:var(--muted-2);margin-top:2px}
+.cx-price{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cx-price b{font-size:12.5px;font-weight:700;color:#22334B}
+.cx-price span{display:block;font-size:10.5px;color:var(--muted-2);margin-top:2px}
+.cx-tag{display:inline-block;font-size:10px;font-weight:700;padding:2px 7px;border-radius:999px;margin-left:5px;vertical-align:1px}
+.cx-tag.fit{background:var(--emerald-soft);color:var(--emerald-deep)}
+.cx-tag.over{background:var(--amber-soft);color:var(--amber)}
+.bbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;align-items:center;gap:12px;
+  max-width:480px;margin:0 auto;padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+  background:rgba(255,255,255,.97);border-top:1px solid var(--line);
+  box-shadow:0 -6px 20px -12px rgba(15,27,45,.35);backdrop-filter:blur(6px)}
+.bbar[hidden]{display:none}
+.bbar .bb-l{display:block;font-size:10.5px;font-weight:600;color:var(--muted-2);letter-spacing:.02em}
+.bbar b{display:block;font-size:16px;font-weight:700;color:var(--navy);letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-top:1px}
+.bbar .bb-txt{flex:1;min-width:0}
+.bbar .bb-txt b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bbar button{appearance:none;border:0;background:var(--navy);color:#fff;font:inherit;font-size:12px;font-weight:700;
+  padding:11px 14px;border-radius:10px;cursor:pointer;white-space:nowrap}
+.copy{width:100%;appearance:none;border:0;background:var(--navy);color:#fff;font:inherit;
+  font-size:13.5px;font-weight:700;padding:14px;border-radius:12px;margin:3px 0 16px;cursor:pointer;transition:background .15s}
+.copy:active{background:var(--navy-2)}
+.copy.done{background:var(--emerald)}
+footer{font-size:11px;color:#71809A;line-height:1.7}
+footer .box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 14px}
+footer .box h3{font-size:11px;font-weight:700;color:#40506A;margin:0 0 8px;letter-spacing:.02em}
+footer .box h3 .asof-note{display:block;margin-top:4px;font-size:10.5px;font-weight:600;color:#8A5A00;line-height:1.5;letter-spacing:-.005em;word-break:keep-all}
+footer ul{margin:0 0 10px;padding-left:15px}
+footer li{margin-bottom:3px}
+footer .src{margin:0;padding:0;list-style:none}
+footer .src li{margin-bottom:2px;word-break:break-all}
+footer a{color:#4A5C77}
+footer .disc{margin:10px 0 0;padding-top:9px;border-top:1px solid var(--line-soft);color:#8A96A8}
+</style>
+</head>
+<body>
+<noscript><div style="padding:14px 16px;background:#FBEBE9;color:#8E2B23;font-size:13px">이 계산기는 자바스크립트가 필요합니다. 브라우저에서 자바스크립트를 켜고 다시 열어 주세요.</div></noscript>
+<div class="wrap">
+  <div class="brand"><i></i><span class="bp">부동산 알짜 레이더</span><span class="bd">· 2026년 11월 대출규제 반영</span></div>
+  <h1>은행이 깎고 남은 내 진짜 집 예산</h1>
+  <p class="sub">대출 한도·취득세·중개보수를 빼고, 실제로 손에 쥘 수 있는 금액을 계산합니다.</p>
+
+  <div class="seg" role="tablist" aria-label="계산 모드">
+    <button type="button" id="tab-buy" class="on" role="tab" aria-selected="true">매수 · 갈아타기</button>
+    <button type="button" id="tab-jeonse" role="tab" aria-selected="false">전세 · 매수 비교</button>
+  </div>
+
+  <!-- ================= 모드 1 ================= -->
+  <section id="panel-buy">
+    <div class="card">
+      <h2>내 조건<span>만원 단위로 입력</span></h2>
+
+      <div class="field">
+        <div class="fh"><label for="b-cash">매수에 쓸 자기자금</label><span class="hint" id="b-cash-h">—</span></div>
+        <div class="inrow"><input id="b-cash" type="text" inputmode="numeric" value="60000" autocomplete="off"><span class="u">만원</span></div>
+        <div class="chips">
+          <button type="button" data-add="b-cash" data-v="5000">+5천만</button>
+          <button type="button" data-add="b-cash" data-v="10000">+1억</button>
+          <button type="button" data-add="b-cash" data-v="50000">+5억</button>
+          <button type="button" class="ghost" data-zero="b-cash">지우기</button>
+        </div>
+      </div>
+
+      <div class="two">
+        <div class="field">
+          <div class="fh"><label for="b-income">연소득</label></div>
+          <div class="inrow"><input id="b-income" type="text" inputmode="numeric" value="10000" autocomplete="off"><span class="u">만원</span></div>
+          <p class="mini" id="b-income-h">—</p>
+        </div>
+        <div class="field">
+          <div class="fh"><label for="b-existing">기존 월 상환</label></div>
+          <div class="inrow"><input id="b-existing" type="text" inputmode="numeric" value="0" autocomplete="off"><span class="u">만원</span></div>
+          <p class="mini" id="b-existing-h">—</p>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="fh"><label>주택 보유 상태</label></div>
+        <div class="choice grid2" data-group="b-house">
+          <button type="button" data-v="first">생애최초</button>
+          <button type="button" data-v="none">무주택</button>
+          <button type="button" data-v="move" class="on">1주택 갈아타기</button>
+          <button type="button" data-v="keep">1주택 유지</button>
+        </div>
+        <p class="mini-note">생애최초: (세대 전원 무주택 이력 · 6개월 전입의무)</p>
+        <p class="note" id="b-house-note" style="margin:8px 0 0"></p>
+      </div>
+
+      <div class="field">
+        <div class="fh"><label>희망 지역</label></div>
+        <div class="choice" data-group="b-region">
+          <button type="button" data-v="reg" class="on">규제지역</button>
+          <button type="button" data-v="metro">수도권 비규제</button>
+          <button type="button" data-v="local">지방</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="fh"><label for="b-rate">예상 금리</label><span class="hint mut">30년 원리금균등</span></div>
+        <div class="rate-row">
+          <input id="b-rate" type="range" min="2" max="10" step="0.1" value="4.0" aria-label="예상 금리">
+          <span class="rate-val"><b id="b-rate-v">4.0</b>%</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="fh"><label>전용면적</label></div>
+        <div class="choice" data-group="b-area">
+          <button type="button" data-v="under" class="on">85㎡ 이하</button>
+          <button type="button" data-v="over">85㎡ 초과</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="fh"><label for="b-target">목표 매매가 <span style="font-weight:500;color:#94A0B2">(선택)</span></label><span class="hint" id="b-target-h">—</span></div>
+        <div class="inrow"><input id="b-target" type="text" inputmode="numeric" value="" placeholder="예: 120,000" autocomplete="off"><span class="u">만원</span></div>
+      </div>
+    </div>
+
+    <div class="hero">
+      <div class="lbl">최대 가능 매수가</div>
+      <div class="lbl-note">(규제 기준 · 방공제·신용대출·은행 심사 반영 전)</div>
+      <div class="val" id="b-max" aria-live="polite">—</div>
+      <span class="pill" id="b-badge">—</span>
+      <div class="sub2" id="b-sub"></div>
+      <div class="sub2" id="b-sub2" style="margin-top:4px"></div>
+    </div>
+
+    <div class="card">
+      <h2>한도 3중 비교<span>가장 작은 값이 실제 한도</span></h2>
+      <div class="limits">
+        <div class="lim" id="b-lim-ltv"><span class="lk">LTV 한도 <span class="tag" id="b-tag-ltv" style="display:none">병목</span></span><span class="lv" id="b-ltv">—</span></div>
+        <div class="lim" id="b-lim-dsr"><span class="lk">DSR 한도 <span class="tag" id="b-tag-dsr" style="display:none">병목</span></span><span class="lv" id="b-dsr">—</span></div>
+        <div class="lim" id="b-lim-cap"><span class="lk">가격구간 한도 <span class="tag" id="b-tag-cap" style="display:none">병목</span></span><span class="lv" id="b-cap">—</span></div>
+      </div>
+      <p class="note" id="b-bind"></p>
+    </div>
+
+    <div class="card">
+      <h2>자금 계획<span>최대 매수가 기준</span></h2>
+      <div class="row"><span class="k">매매가</span><span class="v" id="b-price">—</span></div>
+      <div class="row"><span class="k">주택담보대출</span><span class="v" id="b-loan">—</span></div>
+      <div class="row"><span class="k">필요 자기자본 (매매대금 중)</span><span class="v" id="b-equity">—</span></div>
+      <div class="row"><span class="k">취득세·지방교육세·농특세</span><span class="v" id="b-tax">—</span></div>
+      <div class="row"><span class="k">중개보수 (매수인·VAT 포함)</span><span class="v" id="b-fee">—</span></div>
+      <div class="row total"><span class="k">총 필요 현금</span><span class="v" id="b-need">—</span></div>
+      <div class="row" id="b-left-row"><span class="k">남는 현금</span><span class="v" id="b-left">—</span></div>
+      <p class="note" id="b-tax-note"></p>
+    </div>
+
+    <div class="card">
+      <h2>월 상환<span id="b-rate-note">연 4.0% · 30년</span></h2>
+      <div class="row"><span class="k">월 원리금</span><span class="v" id="b-monthly">—</span></div>
+      <div class="row"><span class="k">심사 기준 월 상환액 <span id="b-stress-lbl" style="color:#94A0B2;font-weight:500"></span></span><span class="v" id="b-stressed">—</span></div>
+      <div class="row"><span class="k">30년 총 이자</span><span class="v" id="b-interest">—</span></div>
+      <p class="note">DSR 심사는 실제 금리에 스트레스 금리를 더해 계산합니다. 실제로 갚는 금액은 월 원리금입니다.</p>
+    </div>
+
+    <div class="card block" id="b-target-card">
+      <h2>목표가 진단<span id="b-target-price"></span></h2>
+      <div class="row"><span class="k">이 가격의 대출 한도</span><span class="v" id="t-loan">—</span></div>
+      <div class="row"><span class="k">필요 현금 (세금·보수 포함)</span><span class="v" id="t-need">—</span></div>
+      <div class="row total"><span class="k">보유 자금 대비</span><span class="v" id="t-gap">—</span></div>
+      <p class="note" id="t-note"></p>
+    </div>
+
+    <div class="card">
+      <h2>예산에 맞는 참고 단지<span>강동구 84㎡</span></h2>
+      <div id="b-cx"></div>
+      <p class="note">부동산 알짜 레이더 5~8호(2026-11)의 84㎡ 실거래·호가 기준 참고 시세입니다. 층·향·계약조건에 따라 달라지므로 계약 전 국토부 실거래가와 현장 호가를 확인하세요.</p>
+    </div>
+
+    <button type="button" class="copy" id="b-copy">내 계산 결과 복사</button>
+  </section>
+
+  <!-- ================= 모드 2 ================= -->
+  <section id="panel-jeonse" hidden>
+    <div class="card">
+      <h2>내 조건<span>만원 단위로 입력</span></h2>
+
+      <div class="field">
+        <div class="fh"><label for="j-deposit">목표 전세 보증금</label><span class="hint" id="j-deposit-h">—</span></div>
+        <div class="inrow"><input id="j-deposit" type="text" inputmode="numeric" value="80000" autocomplete="off"><span class="u">만원</span></div>
+        <div class="chips">
+          <button type="button" data-add="j-deposit" data-v="5000">+5천만</button>
+          <button type="button" data-add="j-deposit" data-v="10000">+1억</button>
+          <button type="button" data-add="j-deposit" data-v="50000">+5억</button>
+          <button type="button" class="ghost" data-zero="j-deposit">지우기</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="fh"><label for="j-market">매매 시세 (호가)</label><span class="hint" id="j-market-h">—</span></div>
+        <div class="inrow"><input id="j-market" type="text" inputmode="numeric" value="150000" autocomplete="off"><span class="u">만원</span></div>
+        <div class="chips">
+          <button type="button" data-add="j-market" data-v="5000">+5천만</button>
+          <button type="button" data-add="j-market" data-v="10000">+1억</button>
+          <button type="button" class="ghost" data-zero="j-market">지우기</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="fh"><label for="j-cash">보유 현금</label><span class="hint" id="j-cash-h">—</span></div>
+        <div class="inrow"><input id="j-cash" type="text" inputmode="numeric" value="50000" autocomplete="off"><span class="u">만원</span></div>
+        <div class="chips">
+          <button type="button" data-add="j-cash" data-v="5000">+5천만</button>
+          <button type="button" data-add="j-cash" data-v="10000">+1억</button>
+          <button type="button" class="ghost" data-zero="j-cash">지우기</button>
+        </div>
+      </div>
+
+      <div class="two">
+        <div class="field">
+          <div class="fh"><label for="j-income">연소득</label></div>
+          <div class="inrow"><input id="j-income" type="text" inputmode="numeric" value="10000" autocomplete="off"><span class="u">만원</span></div>
+          <p class="mini" id="j-income-h">—</p>
+        </div>
+        <div class="field">
+          <div class="fh"><label for="j-existing">기존 월 상환</label></div>
+          <div class="inrow"><input id="j-existing" type="text" inputmode="numeric" value="0" autocomplete="off"><span class="u">만원</span></div>
+          <p class="mini" id="j-existing-h">—</p>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="fh"><label>현재 주택 보유</label></div>
+        <div class="choice" data-group="j-house">
+          <button type="button" data-v="none" class="on">무주택</button>
+          <button type="button" data-v="home">1주택 보유</button>
+        </div>
+        <p class="warn-note" id="j-home-note" hidden><b>2026.8.13 대책</b> 보유 주택 실거주 이력이 없는 비거주 1주택자는 전세대출 보증 제한(예외 사유 제외) — 시행 2027.1.1, 계약금 납부·접수 완료분은 종전 기준<br>※ 2027.1.1부터 1주택자 전세 보증비율 인하 예정(수도권·규제 80→70%, 그 외 90→80%)</p>
+      </div>
+
+      <div class="field">
+        <div class="fh"><label>지역</label></div>
+        <div class="choice" data-group="j-region">
+          <button type="button" data-v="reg" class="on">규제지역</button>
+          <button type="button" data-v="metro">수도권 비규제</button>
+          <button type="button" data-v="local">지방</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="fh"><label for="j-rate">대출 금리</label><span class="hint mut">전세대출·주담대 공통</span></div>
+        <div class="rate-row">
+          <input id="j-rate" type="range" min="2" max="10" step="0.1" value="4.0" aria-label="대출 금리">
+          <span class="rate-val"><b id="j-rate-v">4.0</b>%</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="fh"><label>전용면적</label></div>
+        <div class="choice" data-group="j-area">
+          <button type="button" data-v="under" class="on">85㎡ 이하</button>
+          <button type="button" data-v="over">85㎡ 초과</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero">
+      <div class="lbl">전세가율</div>
+      <div class="val" id="j-ratio" aria-live="polite">—</div>
+      <span class="pill" id="j-badge">—</span>
+      <div class="sub2" id="j-desc"></div>
+    </div>
+
+    <div class="card">
+      <h2>전세 자금<span>이자만 내는 구조</span></h2>
+      <div class="row"><span class="k">보증금</span><span class="v" id="j-dep">—</span></div>
+      <div class="row"><span class="k">보유 현금</span><span class="v" id="j-cashv">—</span></div>
+      <div class="row"><span class="k">필요 전세대출</span><span class="v" id="j-need">—</span></div>
+      <div class="row"><span class="k">받을 수 있는 한도</span><span class="v" id="j-maxloan">—</span></div>
+      <div class="row total"><span class="k">실제 대출액</span><span class="v" id="j-loan">—</span></div>
+      <div class="row bad block" id="j-short-row"><span class="k">한도 초과 부족액</span><span class="v" id="j-short">—</span></div>
+      <div class="row"><span class="k">월 이자</span><span class="v" id="j-interest">—</span></div>
+      <div class="row"><span class="k">연 이자 + 보증료(연 0.1% 가정)</span><span class="v" id="j-yearly">—</span></div>
+      <p class="note" id="j-loan-note"></p>
+    </div>
+
+    <div class="card">
+      <h2>같은 현금으로 매수한다면<span id="j-buy-state"></span></h2>
+      <div class="row"><span class="k">매매가</span><span class="v" id="j-buyprice">—</span></div>
+      <div class="row"><span class="k">주택담보대출 한도</span><span class="v" id="j-buyloan">—</span></div>
+      <div class="row"><span class="k">필요 현금 (취득세·보수 포함)</span><span class="v" id="j-buyneed">—</span></div>
+      <div class="row total"><span class="k">보유 현금 대비</span><span class="v" id="j-buygap">—</span></div>
+      <p class="note" id="j-buynote"></p>
+    </div>
+
+    <div class="card">
+      <h2>월 주거비 비교<span>현금 유출 기준</span></h2>
+      <div class="row"><span class="k">전세 (이자)</span><span class="v" id="j-c-jeonse">—</span></div>
+      <div class="row"><span class="k">매수 (원리금)</span><span class="v" id="j-c-buy">—</span></div>
+      <div class="row total"><span class="k">월 차이</span><span class="v" id="j-c-diff">—</span></div>
+      <div class="row"><span class="k">매수 원리금 중 원금</span><span class="v" id="j-c-principal">—</span></div>
+      <p class="note" id="j-c-note"></p>
+    </div>
+
+    <button type="button" class="copy" id="j-copy">내 계산 결과 복사</button>
+  </section>
+
+  <div class="bbar" id="bbar" hidden>
+    <div class="bb-txt"><span class="bb-l" id="bb-l">최대 가능 매수가</span><b id="bb-v">—</b></div>
+    <button type="button" id="bb-go">결과 보기</button>
+  </div>
+
+  <footer>
+    <div class="box">
+      <h3>적용 기준 · 2026년 11월 22일<span class="asof-note">※ 2027.1.1부터 1주택자 전세 보증비율 인하 예정(수도권·규제 80→70%, 그 외 90→80%)</span></h3>
+      <ul>
+        <li><b>주담대 한도</b> 수도권·규제지역 주택구입 목적: 시가 15억 이하 6억 / 15억 초과~25억 이하 4억 / 25억 초과 2억 (2025.10.16 시행, 2026.8.13 대책에서 유지). <b>지방(비규제)은 이 구간 한도를 적용하지 않고</b> LTV·DSR로만 계산합니다</li>
+        <li><b>LTV</b> 규제지역 무주택·처분조건부 40%, 생애최초 70%(수도권·규제, 완화 비율 60~70% 중 70% 가정) / 수도권 비규제 70% / 지방 생애최초 80% / 지방 비규제 1주택 추가 구입 60%(은행별 다주택 취급 제한 확인 필요)</li>
+        <li><b>DSR</b> 은행권 40%, 스트레스 금리 하한 수도권·규제 +3.0%p·지방 +0.75%p(2026년 말까지 유예분), 30년 원리금균등 상환 가정(기본 금리 4.0%, 조절 가능)</li>
+        <li><b>취득세</b> 6억 이하 1%, 6~9억 1~3% 누진, 9억 초과 3% + 지방교육세 0.1~0.3% + 85㎡ 초과 농특세 0.2% (생애최초 12억 이하 200만원 감면)</li>
+        <li><b>중개보수</b> 매매 상한요율 0.4~0.7%, 매수인 부담분 + VAT 10%</li>
+        <li><b>전세대출</b> <b>HUG 전세금안심대출보증 기준 (수도권 4억 · 지방 3.2억)</b> — 보증금의 80%와 이 보증기관 한도 중 작은 값, <b>1주택자는 지역과 무관하게 2억</b>, 이자 상환분 DSR 반영(무주택자는 DSR 미적용). 2026년 8월 HUG 전세안심대출 신규 평균금리는 연 4.13~4.63%</li>
+        <li><b>HF 일반전세자금보증 참고</b> 무주택 전국 4억(수도권·규제지역은 8/9만 인정해 실효 약 3.56억) / 1주택자 수도권·규제지역 1.8억·그 외 2억 — 보증기관·은행 상품에 따라 한도가 달라집니다</li>
+      </ul>
+      <details class="srcbox"><summary>출처 9건 보기</summary>
+      <ul class="src">
+        <li>금융위원회 「주택시장 안정화를 위한 대출수요 관리 방안」 2025.10.15 — <a href="https://www.fsc.go.kr/po010101/85432" target="_blank" rel="noopener">fsc.go.kr/po010101/85432</a></li>
+        <li>금융위원회 대출수요 관리 방안 FAQ — <a href="https://www.fsc.go.kr/po020201/85518" target="_blank" rel="noopener">fsc.go.kr/po020201/85518</a></li>
+        <li>금융위원회 「수도권 중심 가계부채 관리 강화 방안」 2025.6.27 — <a href="https://www.fsc.go.kr/no010101/84824" target="_blank" rel="noopener">fsc.go.kr/no010101/84824</a></li>
+        <li>금융위원회 규제지역 추가 지정 2026.6.30 (화성 동탄·용인 기흥·구리) — <a href="https://www.fsc.go.kr/no010101/87222" target="_blank" rel="noopener">fsc.go.kr/no010101/87222</a></li>
+        <li>금융위원회 「부동산 시장 안정을 위한 금융 종합대책」 2026.8.13 (비거주 1주택자 전세대출보증 제한·보증비율 축소, ’27.1.1 시행) — <a href="https://www.fsc.go.kr" target="_blank" rel="noopener">fsc.go.kr</a></li>
+        <li>은행연합회 2026년 하반기 스트레스 DSR 운영방안 2026.6.30 (지방 2단계 유지·’26.12.31까지) — <a href="https://m.kfb.or.kr/news/info_news_view.php?idx=1989" target="_blank" rel="noopener">kfb.or.kr</a></li>
+        <li>HUG(주택도시보증공사) 전세금안심대출보증 상품개요 — <a href="https://www.khug.or.kr/hug/web/ig/dl/igdl000001.jsp" target="_blank" rel="noopener">khug.or.kr</a></li>
+        <li>한국주택금융공사(HF) 일반전세자금보증 — <a href="https://www.hf.go.kr/ko/sub02/sub02_01_02.do" target="_blank" rel="noopener">hf.go.kr/ko/sub02/sub02_01_02.do</a></li>
+        <li>지방세법 제11조·제13조의2, 지방세특례제한법 제36조의3 / 공인중개사법 시행규칙 별표1</li>
+      </ul>
+      </details>
+      <p class="disc">최대 매수가는 100만원 단위로 산출했습니다. 참고용 계산기입니다. 방공제(소액임차보증금)·선순위 채권·신용대출·카드론·은행 자체 한도와 심사 결과는 반영하지 않았습니다. 대출 약정의 ‘6개월 내 처분’과 일시적 2주택 취득세 처분기한(2년)은 별도 기준입니다. 전세 보증료는 연 0.1%로 가정했습니다. 실제 한도·세액은 보증기관과 은행, 관할 구청(위택스)에서 확인하세요. 입력값은 기기 밖으로 전송되지 않습니다.</p>
+    </div>
+  </footer>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ================= 계산 규칙 ================= */
+  var RULES = {
+    asOf: '2026-11-22',
+    term: 360,
+    dsr: 0.40,
+    stress: { reg: 3.0, metro: 3.0, local: 0.75 },
+    ltv: {
+      first: { reg: 0.70, metro: 0.70, local: 0.80 },
+      none:  { reg: 0.40, metro: 0.70, local: 0.70 },
+      move:  { reg: 0.40, metro: 0.70, local: 0.60 },
+      keep:  { reg: 0,    metro: 0,    local: 0.60 }
+    },
+    jeonse: {
+      depositRatio: 0.80,
+      orgCap: { reg: 400000000, metro: 400000000, local: 320000000 },
+      oneHomeCap: 200000000
+    }
+  };
+
+  /* 레이더 5~8호(2026-11) 84㎡ 참고 시세 */
+  var COMPLEXES = [
+    { name: '디에이치 대치 에델루이', area: '대치동 · 84B', buy: [3200000000, 3400000000], jeonse: [2230000000, 2230000000] },
+    { name: '올림픽파크포레온', area: '둔촌동 · 84㎡', buy: [2700000000, 2800000000], jeonse: [1600000000, 1600000000], memo: '매매는 호가' },
+    { name: '고덕 그라시움·아르테온', area: '고덕동 · 84㎡', buy: [1900000000, 2050000000], jeonse: [850000000, 950000000] },
+    { name: '래미안 솔베뉴', area: '명일동 · 84㎡', buy: [1700000000, 1850000000], jeonse: [1050000000, 1150000000] },
+    { name: '삼익그린2차', area: '명일동 · 84㎡', buy: [1600000000, 1750000000], jeonse: [700000000, 720000000] },
+    { name: '명일 신동아', area: '명일동 · 84㎡', buy: [1400000000, 1550000000], jeonse: [650000000, 700000000] },
+    { name: '강동 롯데캐슬퍼스트·프라이어팰리스', area: '암사동 · 84㎡', buy: [1350000000, 1450000000], jeonse: [650000000, 720000000] },
+    { name: '고덕주공9단지', area: '명일동 · 84㎡', buy: [1250000000, 1350000000], jeonse: [630000000, 680000000] },
+    { name: '길동우성·천호현대 등', area: '길동·천호 · 84㎡', buy: [950000000, 1150000000], jeonse: [480000000, 580000000] }
+  ];
+
+  /* ================= 순수 계산 ================= */
+  function num(v) {
+    var s = String(v == null ? '' : v).replace(/[^0-9.]/g, '');
+    var n = parseFloat(s);
+    return isFinite(n) ? n : 0;
+  }
+  function comma(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function fmtWon(w) {
+    w = Math.round(w || 0);
+    var neg = w < 0 ? '-' : '';
+    w = Math.abs(w);
+    var eok = Math.floor(w / 100000000);
+    var man = Math.floor((w % 100000000) / 10000);
+    var won = w % 10000;
+    var out = [];
+    if (eok) out.push(eok + '억');
+    if (man) out.push(comma(man) + '만');
+    if (won) out.push(comma(won));
+    return neg + (out.join(' ') || '0') + '원';
+  }
+  function fmtShort(w) { /* 축약: 9.4억 */
+    return (Math.round(w / 10000000) / 10) + '억';
+  }
+  function floorMan(w) { return Math.floor(w / 10000) * 10000; }
+
+  function ltvRatio(state, region) {
+    var row = RULES.ltv[state] || RULES.ltv.none;
+    var r = row[region];
+    return typeof r === 'number' ? r : 0;
+  }
+
+  function priceCap(region, price, state) {
+    /* 시가별 6·4·2억 구간 한도는 수도권·규제지역 전용. 지방은 LTV·DSR로만 계산 */
+    if (region === 'local') return Infinity;
+    if (price <= 1500000000) return 600000000;
+    if (price <= 2500000000) return 400000000;
+    return 200000000;
+  }
+
+  function dsrMaxLoan(c) {
+    var stress = RULES.stress[c.region];
+    var monthlyCapacity = (c.income * RULES.dsr / 12) - c.existing;
+    if (monthlyCapacity <= 0) return 0;
+    var i = (c.rate + stress) / 100 / 12;
+    var n = RULES.term;
+    if (i === 0) return monthlyCapacity * n;
+    return monthlyCapacity * (1 - Math.pow(1 + i, -n)) / i;
+  }
+
+  function monthlyPayment(loan, ratePct) {
+    if (loan <= 0) return 0;
+    var i = ratePct / 100 / 12;
+    var n = RULES.term;
+    if (i === 0) return loan / n;
+    return loan * i / (1 - Math.pow(1 + i, -n));
+  }
+
+  function acqTaxRatePct(price) { /* % 단위, 소수 넷째자리 */
+    if (price <= 600000000) return 1;
+    if (price <= 900000000) {
+      var pct = price / 100000000 * 2 / 3 - 3;
+      return Math.round(pct * 10000) / 10000;
+    }
+    return 3;
+  }
+
+  function acquisitionCost(price, o) {
+    price = price || 0;
+    var heavy = (o.state === 'keep' && o.region === 'reg');
+    var tax, edu, rural = 0, exempt = 0;
+    if (heavy) {
+      tax = price * 0.08;
+      edu = price * 0.004;
+      if (o.areaOver85) rural = price * 0.006;
+    } else {
+      var r = acqTaxRatePct(price) / 100;
+      tax = price * r;
+      edu = tax * 0.10;
+      if (o.areaOver85) rural = price * 0.002;
+      if (o.state === 'first' && price <= 1200000000) {
+        exempt = Math.min(tax, 2000000);
+        tax -= exempt;
+        if (o.areaOver85) rural += exempt * 0.2;
+      }
+    }
+    return {
+      ratePct: heavy ? 8 : acqTaxRatePct(price),
+      heavy: heavy,
+      exempt: Math.floor(exempt),
+      tax: Math.floor(tax),
+      edu: Math.floor(edu),
+      rural: Math.floor(rural),
+      total: Math.floor(tax) + Math.floor(edu) + Math.floor(rural)
+    };
+  }
+
+  function brokerage(price) {
+    var rate, cap = Infinity;
+    if (price < 50000000) { rate = 0.006; cap = 250000; }
+    else if (price < 200000000) { rate = 0.005; cap = 800000; }
+    else if (price < 900000000) { rate = 0.004; }
+    else if (price < 1200000000) { rate = 0.005; }
+    else if (price < 1500000000) { rate = 0.006; }
+    else { rate = 0.007; }
+    var fee = Math.min(price * rate, cap);
+    return {
+      ratePct: rate * 100,
+      fee: Math.floor(fee),
+      vat: Math.floor(fee * 0.1),
+      total: Math.floor(fee) + Math.floor(fee * 0.1)
+    };
+  }
+
+  function bottleneckKey(ltvLimit, cap, dsrLimit, ratio) {
+    if (ratio <= 0) return 'none';
+    if (cap <= ltvLimit && cap <= dsrLimit) return 'cap';
+    if (dsrLimit < ltvLimit) return 'dsr';
+    return 'ltv';
+  }
+
+  function priceDetail(price, c) {
+    var ratio = ltvRatio(c.state, c.region);
+    var ltvLimit = ratio > 0 ? Math.floor(price * ratio) : 0;
+    var cap = priceCap(c.region, price, c.state);
+    var dsrLimit = Math.floor(dsrMaxLoan(c));
+    var loanRaw, key;
+    if (ratio <= 0) {
+      loanRaw = 0; key = 'none';
+    } else {
+      loanRaw = Math.min(ltvLimit, dsrLimit, cap);
+      key = bottleneckKey(ltvLimit, cap, dsrLimit, ratio);
+    }
+    var loan = floorMan(loanRaw);
+    var cost = acquisitionCost(price, { state: c.state, region: c.region, areaOver85: c.areaOver85 });
+    var fee = brokerage(price);
+    var needCash = price - loan + cost.total + fee.total;
+    var gap = needCash - c.cash;
+    return {
+      price: price,
+      ratio: ratio,
+      ltvLimit: ltvLimit,
+      cap: cap,
+      dsrLimit: dsrLimit,
+      loan: loan,
+      key: key,
+      cost: cost,
+      fee: fee,
+      needCash: needCash,
+      gap: gap,
+      equity: price - loan,
+      monthly: monthlyPayment(loan, c.rate),
+      stressedMonthly: monthlyPayment(loan, c.rate + RULES.stress[c.region]),
+      totalInterest: Math.max(0, monthlyPayment(loan, c.rate) * RULES.term - loan)
+    };
+  }
+
+  function upperBound(c) {
+    /* LTV 80% 기준으로도 필요 자기자본은 매매가의 20% 이상이므로 4배 + 여유면 충분 */
+    return Math.min(50000000000, c.cash * 4 + 1000000000);
+  }
+
+  function maxPurchase(c) {
+    var best = 0;
+    var limit = upperBound(c);
+    for (var p = 50000000; p <= limit; p += 1000000) {
+      var d = priceDetail(p, c);
+      if (d.needCash <= c.cash + 1) best = p;
+    }
+    return best;
+  }
+
+  function jeonseSafe(ratio) {
+    if (ratio <= 0.70) return { key: 'safe', label: '안전', cls: 'ok',
+      desc: '보증금이 시세의 70% 이하입니다. 집값이 30% 넘게 빠져도 보증금이 남는 구간입니다.' };
+    if (ratio <= 0.80) return { key: 'watch', label: '주의', cls: 'warn',
+      desc: '70~80% 구간입니다. 역전세나 급락 시 보증금 회수가 빠듯해질 수 있어 등기부와 보증보험을 먼저 확인하세요.' };
+    if (ratio <= 0.90) return { key: 'risk', label: '위험', cls: 'bad',
+      desc: '80~90% 구간입니다. 집값이 조금만 빠져도 보증금이 시세를 넘습니다. 보증기관 가입 가능 여부가 관건입니다.' };
+    return { key: 'danger', label: '매우 위험', cls: 'bad',
+      desc: '90% 초과 구간입니다. 보증금이 시세에 거의 붙어 있어 반환 위험이 큽니다. HUG 전세보증금반환보증 가입이 어려울 수 있습니다.' };
+  }
+
+  function mode1(c) {
+    var maxPrice = maxPurchase(c);
+    var at = priceDetail(maxPrice, c);
+    var target = c.target > 0 ? priceDetail(c.target, c) : null;
+    var capped = maxPrice > 0 && maxPrice >= upperBound(c) - 500000;
+    return { maxPrice: maxPrice, at: at, target: target, capped: capped, dsrLimit: at.dsrLimit };
+  }
+
+  function mode2(c) {
+    var ratio = c.market > 0 ? c.deposit / c.market : 0;
+    var need = Math.max(0, c.deposit - c.cash);
+    var capDeposit = c.deposit * RULES.jeonse.depositRatio;
+    var orgCap = c.hasHome
+      ? RULES.jeonse.oneHomeCap
+      : RULES.jeonse.orgCap[c.region];
+    var dsrCap = Infinity;
+    if (c.hasHome && c.region !== 'local') {
+      var monthlyCap = (c.income * RULES.dsr / 12) - c.existing;
+      dsrCap = monthlyCap > 0 ? monthlyCap / (c.rate / 100 / 12) : 0;
+    }
+    var maxLoan = Math.min(capDeposit, orgCap, dsrCap);
+    var loan = floorMan(Math.min(need, maxLoan));
+    /* 지금 현금으로 실제 가능한 최대 보증금 */
+    var loanCap = Math.min(orgCap, dsrCap);
+    var maxDeposit = Math.min(c.cash + loanCap, c.cash * 5);
+    var shortfall = Math.max(0, need - maxLoan);
+    var monthlyInterest = loan * c.rate / 100 / 12;
+    var guarantee = loan * 0.001;
+
+    var buyState = c.hasHome ? 'move' : 'none';
+    var bd = priceDetail(c.market, {
+      cash: c.cash, income: c.income, existing: c.existing,
+      state: buyState, region: c.region, rate: c.rate, areaOver85: c.areaOver85
+    });
+    var firstPrincipal = Math.max(0, bd.monthly - bd.loan * c.rate / 100 / 12);
+    return {
+      ratio: ratio,
+      signal: jeonseSafe(ratio),
+      deposit: c.deposit,
+      cash: c.cash,
+      need: need,
+      capDeposit: capDeposit,
+      orgCap: orgCap,
+      dsrCap: dsrCap,
+      maxLoan: maxLoan,
+      loan: loan,
+      maxDeposit: maxDeposit,
+      shortfall: shortfall,
+      monthlyInterest: monthlyInterest,
+      yearlyCost: monthlyInterest * 12 + guarantee,
+      guarantee: guarantee,
+      buy: bd,
+      firstPrincipal: firstPrincipal,
+      diff: bd.monthly - monthlyInterest,
+      limitKey: maxLoan === capDeposit ? 'deposit' : (maxLoan === orgCap ? 'org' : 'dsr')
+    };
+  }
+
+  /* ================= 화면 ================= */
+  var group = {
+    'b-house': 'move', 'b-region': 'reg', 'b-area': 'under',
+    'j-house': 'none', 'j-region': 'reg', 'j-area': 'under'
+  };
+  var last = { buy: null, jeonse: null };
+
+  function $(id) { return document.getElementById(id); }
+  function setText(id, t) { var el = $(id); if (el) el.textContent = t; }
+  function show(id, on) { var el = $(id); if (el) el.classList.toggle('on', !!on); }
+  function showBlock(id, on) { var el = $(id); if (el) el.hidden = !on; }
+
+  function formatMoney(el) {
+    var raw = el.value;
+    var caret = el.selectionStart == null ? raw.length : el.selectionStart;
+    var digitsBefore = raw.slice(0, caret).replace(/[^0-9]/g, '').length;
+    var digits = raw.replace(/[^0-9]/g, '');
+    var formatted = digits ? comma(parseInt(digits, 10)) : '';
+    if (formatted === raw) return;
+    el.value = formatted;
+    var pos = 0, seen = 0;
+    while (pos < formatted.length && seen < digitsBefore) {
+      if (/[0-9]/.test(formatted.charAt(pos))) seen++;
+      pos++;
+    }
+    try { el.setSelectionRange(pos, pos); } catch (e) {}
+  }
+
+  function moneyHint(id, hintId) {
+    var v = num($(id).value) * 10000;
+    var el = $(hintId);
+    if (el) el.classList.toggle('mut', v <= 0);
+    setText(hintId, v > 0 ? fmtWon(v) : (id === 'b-target' ? '입력 안 함' : '0원'));
+  }
+  function readRate(id) { return num($(id).value); }
+
+  function readBuy() {
+    return {
+      cash: num($('b-cash').value) * 10000,
+      income: num($('b-income').value) * 10000,
+      existing: num($('b-existing').value) * 10000,
+      state: group['b-house'],
+      region: group['b-region'],
+      areaOver85: group['b-area'] === 'over',
+      rate: readRate('b-rate'),
+      target: num($('b-target').value) * 10000
+    };
+  }
+  function readJeonse() {
+    return {
+      deposit: num($('j-deposit').value) * 10000,
+      market: num($('j-market').value) * 10000,
+      cash: num($('j-cash').value) * 10000,
+      income: num($('j-income').value) * 10000,
+      existing: num($('j-existing').value) * 10000,
+      hasHome: group['j-house'] === 'home',
+      region: group['j-region'],
+      areaOver85: group['j-area'] === 'over',
+      rate: readRate('j-rate')
+    };
+  }
+
+  var KEY_LABEL = { ltv: 'LTV 한도', dsr: 'DSR(소득) 한도', cap: '가격구간 한도', none: '대출 불가' };
+  var KEY_SHORT = { ltv: 'LTV', dsr: 'DSR', cap: '가격구간', none: '대출 불가' };
+  var KEY_DESC = {
+    ltv: '담보인정비율이 먼저 걸립니다. 집값이 낮을수록 LTV가 병목이 됩니다.',
+    dsr: '소득 대비 상환능력(DSR 40% + 스트레스 금리)이 먼저 걸립니다. 소득이 낮거나 기존 대출이 크면 한도가 여기서 멈춥니다.',
+    cap: '시가 구간별 절대 한도(15억 이하 6억 / 25억 이하 4억 / 25억 초과 2억)가 먼저 걸립니다. 15억을 1원이라도 넘으면 한도가 4억으로 떨어집니다. 이 구간 한도는 수도권·규제지역 전용이고 지방에는 적용되지 않습니다.',
+    none: '기존 집을 팔지 않는 1주택자(수도권·규제지역)와 2주택 이상은 추가 구입 목적 주담대를 받을 수 없습니다. 지방 비규제 1주택 추가 구입은 LTV 60%가 적용됩니다. 기존 집을 6개월 안에 처분하는 조건이면 ‘1주택 갈아타기’를 선택하세요.'
+  };
+
+  function renderBuy() {
+    var c = readBuy();
+    var r = mode1(c);
+    last.buy = { c: c, r: r };
+    var at = r.at;
+
+    var badge = $('b-badge');
+    if (r.maxPrice <= 0) {
+      setText('b-max', '0원');
+      badge.textContent = '자기자금 부족';
+      badge.className = 'pill bad';
+      setText('b-sub', '자기자금 ' + fmtWon(c.cash) + '으로는 취득세·중개보수까지 감당할 매매가가 없습니다.');
+      setText('b-sub2', '');
+    } else {
+      setText('b-max', fmtWon(r.maxPrice) + (r.capped ? ' 이상' : ''));
+      badge.textContent = '병목 · ' + KEY_LABEL[at.key];
+      badge.className = 'pill ' + (at.key === 'none' ? 'bad' : (at.key === 'dsr' ? 'warn' : 'ok'));
+      setText('b-sub', '자기자금 ' + fmtWon(c.cash) + ' + 주담대 ' + fmtWon(at.loan));
+      setText('b-sub2', '취득세·보수 포함 총 필요 현금 ' + fmtWon(at.needCash));
+    }
+
+    setText('b-ltv', at.ratio > 0 ? fmtWon(at.ltvLimit) + ' (' + Math.round(at.ratio * 100) + '%)' : '대출 불가');
+    setText('b-dsr', fmtWon(at.dsrLimit));
+    setText('b-cap', at.cap === Infinity ? (c.region === 'local' ? '미적용 (지방)' : '제한 없음') : fmtWon(at.cap));
+    ['ltv', 'dsr', 'cap'].forEach(function (k) {
+      var lim = $('b-lim-' + k);
+      var tag = $('b-tag-' + k);
+      var on = (at.key === k);
+      if (lim) lim.classList.toggle('min', on);
+      if (tag) tag.style.display = on ? '' : 'none';
+    });
+    setText('b-bind', r.maxPrice <= 0
+      ? '자기자금이 취득세·중개보수보다 적어 매수 가능한 가격이 없습니다. 자기자금을 늘리거나 계산 조건을 바꿔 보세요.'
+      : KEY_DESC[at.key]);
+
+    var houseNote = {
+      first: '수도권·규제지역 생애최초는 6개월 안에 전입해야 합니다. 규제지역은 완화 비율(60~70%)이 적용되며, 계산기는 70%로 잡았습니다.',
+      none: '무주택 세대주 기준입니다. LTV·DSR·구간 한도 중 가장 작은 값이 한도가 됩니다. 구간 한도는 수도권·규제지역에만 적용됩니다.',
+      move: '기존 집을 6개월 안에 처분하는 조건입니다. 처분하지 못하면 대출이 회수되고 3년간 주택 관련 대출이 제한될 수 있습니다.',
+      keep: c.region === 'local'
+        ? '지방 비규제 기준 60% 적용 (은행별 다주택 취급 제한 확인 필요). 기존 집을 보유한 채 추가로 사는 경우이며, 조정대상지역 2주택 중과(8%) 대상은 아니라 일반 취득세율로 계산했습니다.'
+        : '기존 집을 보유한 채 추가로 사는 경우라 주택구입 목적 주담대는 나오지 않습니다(수도권·규제지역). 취득세도 조정대상지역 2주택이면 8%로 중과됩니다. 지방 비규제라면 60%가 적용됩니다.'
+    }[c.state];
+    setText('b-house-note', houseNote);
+
+    setText('b-price', fmtWon(at.price));
+    setText('b-loan', fmtWon(at.loan));
+    setText('b-equity', fmtWon(at.equity));
+    setText('b-tax', fmtWon(at.cost.total));
+    setText('b-fee', fmtWon(at.fee.total));
+    setText('b-need', fmtWon(at.needCash));
+    var left = c.cash - at.needCash;
+    setText('b-left', fmtWon(left));
+    $('b-left-row').className = 'row' + (left < 0 ? ' bad' : ' em');
+
+    var taxNote = '취득세율 ' + at.cost.ratePct + '%' +
+      (at.cost.heavy ? ' (조정대상지역 2주택 중과)' : (c.state === 'move' ? ' (일시적 2주택 · 기한 내 처분 조건)' : '')) +
+      (at.cost.exempt ? ' · 생애최초 감면 ' + fmtWon(at.cost.exempt) + ' 적용' : '') +
+      ' · 지방교육세 ' + fmtWon(at.cost.edu) +
+      (at.cost.rural ? ' · 농특세 ' + fmtWon(at.cost.rural) : '') +
+      (c.state === 'move' ? ' · ‘6개월 내 처분’ 대출 약정과 일시적 2주택 취득세 처분기한(2년)은 별도 기준' : '');
+    setText('b-tax-note', taxNote);
+
+    setText('b-rate-note', '연 ' + c.rate.toFixed(1) + '% · 30년');
+    setText('b-monthly', fmtWon(at.monthly));
+    setText('b-stressed', fmtWon(at.stressedMonthly));
+    setText('b-stress-lbl', '(+' + parseFloat(RULES.stress[c.region].toFixed(2)) + '%p' +
+      (c.region === 'local' ? ' · 2026년 말까지 유예분' : '') + ')');
+    setText('b-interest', fmtWon(at.totalInterest));
+
+    /* 목표가 진단 */
+    if (r.target) {
+      show('b-target-card', true);
+      setText('b-target-price', fmtWon(c.target));
+      setText('t-loan', fmtWon(r.target.loan) + (r.target.key !== 'none' ? ' · ' + KEY_SHORT[r.target.key] : ''));
+      setText('t-need', fmtWon(r.target.needCash));
+      setText('t-gap', r.target.gap > 0 ? '부족 ' + fmtWon(r.target.gap) : '가능 (여유 ' + fmtWon(-r.target.gap) + ')');
+      $('t-gap').parentNode.className = 'row total' + (r.target.gap > 0 ? ' bad' : ' em');
+      setText('t-note', r.target.gap > 0
+        ? '이 가격은 지금 자금으로는 ' + fmtWon(r.target.gap) + ' 부족합니다. 최대 매수가(' + fmtWon(r.maxPrice) + ')까지 낮추거나 자기자금을 늘려야 합니다.'
+        : '이 가격은 지금 조건으로 진행 가능합니다. 다만 방공제·선순위 채권·은행 자체 심사에 따라 달라질 수 있습니다.');
+    } else {
+      show('b-target-card', false);
+    }
+
+    renderComplexes(r.maxPrice);
+  }
+
+  function renderComplexes(maxPrice) {
+    var box = $('b-cx');
+    if (maxPrice < 50000000) {
+      box.innerHTML = '<p class="note" style="margin:0">자기자금을 입력하면 예산에 맞는 단지를 보여드립니다.</p>';
+      return;
+    }
+    var anyFit = COMPLEXES.some(function (cx) { return cx.buy[0] <= maxPrice; });
+    var rows = COMPLEXES.map(function (cx) {
+      return { cx: cx, mid: (cx.buy[0] + cx.buy[1]) / 2, fit: cx.buy[0] <= maxPrice };
+    });
+    var fit = rows.filter(function (x) { return x.fit; }).sort(function (a, b) { return b.mid - a.mid; });
+    var over = rows.filter(function (x) { return !x.fit; }).sort(function (a, b) { return a.mid - b.mid; });
+    var list = fit.slice(0, 3);
+    if (list.length < 3) list = list.concat(over.slice(0, 3 - list.length));
+
+    var head = anyFit ? '' : '<p class="note" style="margin:0 0 10px">예산 안에 들어오는 84㎡ 단지가 없습니다. 예산에 가장 가까운 순서입니다.</p>';
+    box.innerHTML = head + list.map(function (x) {
+      var cx = x.cx;
+      var buyTxt = fmtShort(cx.buy[0]) + '~' + fmtShort(cx.buy[1]);
+      if (cx.buy[0] === cx.buy[1]) buyTxt = fmtShort(cx.buy[0]);
+      var jTxt = fmtShort(cx.jeonse[0]) + '~' + fmtShort(cx.jeonse[1]);
+      if (cx.jeonse[0] === cx.jeonse[1]) jTxt = fmtShort(cx.jeonse[0]);
+      var tag = x.fit ? '<span class="cx-tag fit">예산 내</span>' : '<span class="cx-tag over">예산 초과</span>';
+      return '<div class="cx"><div class="cx-top"><div><div class="cx-name">' + cx.name + tag + '</div>' +
+        '<div class="cx-area">' + cx.area + (cx.memo ? ' · ' + cx.memo : '') + '</div></div>' +
+        '<div class="cx-price"><b>' + buyTxt + '</b><span>전세 ' + jTxt + '</span></div></div></div>';
+    }).join('');
+  }
+
+  function renderJeonse() {
+    var c = readJeonse();
+    var r = mode2(c);
+    last.jeonse = { c: c, r: r };
+
+    setText('j-ratio', (r.ratio * 100).toFixed(1) + '%');
+    var homeNote = $('j-home-note');
+    if (homeNote) homeNote.hidden = !c.hasHome;
+    var badge = $('j-badge');
+    badge.textContent = r.signal.label;
+    badge.className = 'pill ' + r.signal.cls;
+    setText('j-desc', r.signal.desc);
+
+    setText('j-dep', fmtWon(r.deposit));
+    setText('j-cashv', fmtWon(r.cash));
+    setText('j-need', fmtWon(r.need));
+    setText('j-maxloan', r.maxLoan === Infinity ? '제한 없음' : fmtWon(r.maxLoan));
+    setText('j-loan', fmtWon(r.loan));
+    show('j-short-row', r.shortfall > 0);
+    setText('j-short', fmtWon(r.shortfall));
+    setText('j-interest', fmtWon(r.monthlyInterest) + ' /월');
+    setText('j-yearly', fmtWon(r.yearlyCost));
+
+    var capNote = '한도는 보증금의 80%(' + fmtWon(r.capDeposit) + ')와 ' +
+      (c.hasHome
+        ? 'HUG 전세금안심대출보증 1주택자 한도 2억(지역 무관)'
+        : 'HUG 전세금안심대출보증 기준(수도권 4억 · 지방 3.2억)의 ' + fmtWon(r.orgCap)) + ' 중 작은 값입니다.' +
+      (r.dsrCap !== Infinity && r.dsrCap <= r.maxLoan + 1 ? ' 여기에 1주택자 DSR(40%)이 적용돼 전세대출 이자 상환분까지 반영하면 한도가 ' + fmtWon(r.dsrCap) + '으로 줄었습니다.' : '') +
+      (r.shortfall > 0 ? ' 필요 금액이 한도를 넘어 ' + fmtWon(r.shortfall) + '이 부족합니다. 지금 자금으로 가능한 보증금은 약 ' + fmtWon(r.maxDeposit) + '입니다.' : '') +
+      (r.ratio > 0.9 ? ' 전세가율이 90%를 넘어 보증기관의 보증 요건(보증금 + 선순위 채권 ≤ 주택가격의 90%)을 충족하지 못할 수 있습니다.' : '');
+    setText('j-loan-note', capNote);
+
+    setText('j-buy-state', c.hasHome ? '기존 집 처분 조건' : '무주택');
+    setText('j-buyprice', fmtWon(c.market));
+    setText('j-buyloan', fmtWon(r.buy.loan) + (r.buy.key !== 'none' ? ' · ' + KEY_SHORT[r.buy.key] : ''));
+    setText('j-buyneed', fmtWon(r.buy.needCash));
+    setText('j-buygap', r.buy.gap > 0 ? '부족 ' + fmtWon(r.buy.gap) : '가능 (여유 ' + fmtWon(-r.buy.gap) + ')');
+    $('j-buygap').parentNode.className = 'row total' + (r.buy.gap > 0 ? ' bad' : ' em');
+    setText('j-buynote', c.hasHome
+      ? '1주택 갈아타기는 기존 집을 6개월 안에 처분하는 조건입니다(규제지역 40%·수도권 비규제 70%). 처분하지 못하면 대출이 회수될 수 있습니다.'
+      : '무주택 기준 LTV가 적용됩니다. 실제 한도는 방공제·선순위 채권·은행 심사로 더 줄 수 있습니다.');
+
+    setText('j-c-jeonse', fmtWon(r.monthlyInterest) + ' /월');
+    setText('j-c-buy', fmtWon(r.buy.monthly) + ' /월');
+    var diff = r.diff;
+    setText('j-c-diff', (diff >= 0 ? '매수가 ' + fmtWon(diff) : '전세가 ' + fmtWon(-diff)) + ' 더 나감');
+    $('j-c-diff').parentNode.className = 'row total' + (diff >= 0 ? '' : ' em');
+    setText('j-c-principal', fmtWon(r.firstPrincipal) + ' /월');
+    var cmpNote = (r.shortfall > 0
+        ? '이 보증금은 전세대출 한도를 넘어 지금 자금으로는 진행할 수 없습니다(가능한 보증금 약 ' + fmtWon(r.maxDeposit) + '). 위 전세 이자는 한도 안에서 빌린 ' + fmtWon(r.loan) + ' 기준입니다. '
+        : '') +
+      '전세는 이자만 나가고 보증금은 계약 끝에 돌아옵니다. 매수 원리금에는 매달 약 ' +
+      fmtWon(r.firstPrincipal) + '의 원금이 섞여 있어 그만큼 내 자산이 됩니다. 여기에 취득세·중개보수 ' +
+      fmtWon(r.buy.cost.total + r.buy.fee.total) + '과 집값 등락 위험이 붙습니다.';
+    setText('j-c-note', cmpNote);
+  }
+
+  /* ---------- 결과 복사 ---------- */
+  function buyText() {
+    if (!last.buy) return '';
+    var d = last.buy, c = d.c, r = d.r, at = r.at;
+    var lines = [];
+    lines.push('[은행이 깎고 남은 내 진짜 집 예산] 매수·갈아타기 · 2026-11-22 기준');
+    lines.push('자기자금 ' + fmtWon(c.cash) + ' / 연소득 ' + fmtWon(c.income) + ' / 기존 상환 ' + fmtWon(c.existing) + ' / 금리 ' + c.rate.toFixed(1) + '%');
+    lines.push('보유: ' + ({ first: '생애최초', none: '무주택', move: '1주택 갈아타기', keep: '1주택 유지' })[c.state] +
+      ' / 지역: ' + ({ reg: '규제지역', metro: '수도권 비규제', local: '지방' })[c.region]);
+    lines.push('');
+    lines.push('최대 가능 매수가: ' + fmtWon(r.maxPrice) + ' (규제 기준 · 방공제·신용대출·은행 심사 반영 전)');
+    lines.push('병목: ' + KEY_LABEL[at.key]);
+    lines.push('한도 — LTV ' + fmtWon(at.ltvLimit) + ' / DSR ' + fmtWon(at.dsrLimit) + ' / 가격구간 ' + (at.cap === Infinity ? '제한 없음' : fmtWon(at.cap)));
+    lines.push('주담대 ' + fmtWon(at.loan) + ', 내 돈 ' + fmtWon(at.equity));
+    lines.push('취득세 등 ' + fmtWon(at.cost.total) + ', 중개보수 ' + fmtWon(at.fee.total));
+    lines.push('총 필요 현금 ' + fmtWon(at.needCash) + (c.cash - at.needCash >= 0 ? ' (남는 현금 ' + fmtWon(c.cash - at.needCash) + ')' : ' (부족 ' + fmtWon(at.needCash - c.cash) + ')'));
+    lines.push('월 원리금 ' + fmtWon(at.monthly) + ' (심사 기준 ' + fmtWon(at.stressedMonthly) + '), 30년 총 이자 ' + fmtWon(at.totalInterest));
+    if (r.target) {
+      lines.push('목표가 ' + fmtWon(c.target) + ': ' + (r.target.gap > 0 ? '부족 ' + fmtWon(r.target.gap) : '가능') + ' / 대출 ' + fmtWon(r.target.loan));
+    }
+    lines.push('');
+    lines.push('참고용 계산입니다. 실제 한도·세액은 은행·관할 구청에서 확인하세요.');
+    return lines.join('\n');
+  }
+
+  function jeonseText() {
+    if (!last.jeonse) return '';
+    var d = last.jeonse, c = d.c, r = d.r;
+    var lines = [];
+    lines.push('[은행이 깎고 남은 내 진짜 집 예산] 전세 안전도 · 2026-11-22 기준');
+    lines.push('보증금 ' + fmtWon(c.deposit) + ' / 매매 시세 ' + fmtWon(c.market) + ' / 현금 ' + fmtWon(c.cash) + ' / 연소득 ' + fmtWon(c.income) + ' / 금리 ' + c.rate.toFixed(1) + '%');
+    lines.push('');
+    lines.push('전세가율 ' + (r.ratio * 100).toFixed(1) + '% — ' + r.signal.label);
+    lines.push('필요 전세대출 ' + fmtWon(r.need) + ', 실제 대출 ' + fmtWon(r.loan) + (r.shortfall > 0 ? ' (부족 ' + fmtWon(r.shortfall) + ', 가능한 보증금 ' + fmtWon(r.maxDeposit) + ')' : ''));
+    lines.push('월 이자 ' + fmtWon(r.monthlyInterest) + ' (연 이자+보증료 ' + fmtWon(r.yearlyCost) + ')');
+    lines.push('매수 시 주담대 ' + fmtWon(r.buy.loan) + ', 필요 현금 ' + fmtWon(r.buy.needCash) + (r.buy.gap > 0 ? ' (부족 ' + fmtWon(r.buy.gap) + ')' : ' (가능)'));
+    lines.push('월 주거비 — 전세 ' + fmtWon(r.monthlyInterest) + ' vs 매수 ' + fmtWon(r.buy.monthly) + ' (차이 ' + fmtWon(Math.abs(r.diff)) + ')');
+    lines.push('');
+    lines.push('참고용 계산입니다. 보증보험 가입 가능 여부는 공시가격·선순위 채권까지 확인하세요.');
+    return lines.join('\n');
+  }
+
+  function legacyCopy(text, done) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    if (ok) done();
+    else window.prompt('아래 내용을 길게 눌러 복사하세요.', text);
+  }
+
+  function doCopy(text, btn) {
+    var done = function () {
+      var old = btn.getAttribute('data-label') || btn.textContent;
+      btn.setAttribute('data-label', old);
+      btn.textContent = '복사됨';
+      btn.classList.add('done');
+      setTimeout(function () {
+        btn.textContent = old;
+        btn.classList.remove('done');
+      }, 1600);
+    };
+    if (!text) return;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { legacyCopy(text, done); });
+    } else {
+      legacyCopy(text, done);
+    }
+  }
+
+  /* ---------- 이벤트 ---------- */
+  function bindMoneyInputs() {
+    var ids = ['b-cash', 'b-income', 'b-existing', 'b-target', 'j-deposit', 'j-market', 'j-cash', 'j-income', 'j-existing'];
+    ids.forEach(function (id) {
+      var el = $(id);
+      if (!el) return;
+      el.addEventListener('input', function () {
+        formatMoney(el);
+        var hint = $(id + '-h');
+        if (hint) moneyHint(id, id + '-h');
+        refresh();
+      });
+    });
+    var pairs = [
+      ['b-cash', 'b-cash-h'], ['b-income', 'b-income-h'], ['b-existing', 'b-existing-h'],
+      ['b-target', 'b-target-h'], ['j-deposit', 'j-deposit-h'], ['j-market', 'j-market-h'],
+      ['j-cash', 'j-cash-h'], ['j-income', 'j-income-h'], ['j-existing', 'j-existing-h']
+    ];
+
+    document.querySelectorAll('[data-add]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var id = btn.getAttribute('data-add');
+        var el = $(id);
+        var v = num(el.value) + num(btn.getAttribute('data-v'));
+        el.value = comma(Math.max(0, v));
+        moneyHint(id, id + '-h');
+        refresh();
+      });
+    });
+    document.querySelectorAll('[data-zero]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var id = btn.getAttribute('data-zero');
+        $(id).value = '0';
+        moneyHint(id, id + '-h');
+        refresh();
+      });
+    });
+    document.querySelectorAll('.choice').forEach(function (box) {
+      box.addEventListener('click', function (ev) {
+        var b = ev.target.closest('button[data-v]');
+        if (!b) return;
+        var g = box.getAttribute('data-group');
+        group[g] = b.getAttribute('data-v');
+        box.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); });
+        refresh();
+      });
+    });
+    ['b-rate', 'j-rate'].forEach(function (id) {
+      var el = $(id);
+      if (!el) return;
+      el.addEventListener('input', function () {
+        setText(id + '-v', Number(el.value).toFixed(1));
+        refresh();
+      });
+    });
+    $('tab-buy').addEventListener('click', function () { setMode('buy'); });
+    $('tab-jeonse').addEventListener('click', function () { setMode('jeonse'); });
+    window.addEventListener('scroll', function () { window.requestAnimationFrame(updateBar); }, { passive: true });
+    $('bb-go').addEventListener('click', function () {
+      var hero = document.querySelector(currentMode === 'buy' ? '#panel-buy .hero' : '#panel-jeonse .hero');
+      if (hero) hero.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+    $('b-copy').addEventListener('click', function () { doCopy(buyText(), $('b-copy')); });
+    $('j-copy').addEventListener('click', function () { doCopy(jeonseText(), $('j-copy')); });
+  }
+
+  function setMode(mode) {
+    var buy = mode === 'buy';
+    currentMode = mode;
+    $('panel-buy').hidden = !buy;
+    $('panel-jeonse').hidden = buy;
+    $('tab-buy').classList.toggle('on', buy);
+    $('tab-jeonse').classList.toggle('on', !buy);
+    $('tab-buy').setAttribute('aria-selected', buy ? 'true' : 'false');
+    $('tab-jeonse').setAttribute('aria-selected', buy ? 'false' : 'true');
+    if (buy) renderBuy(); else renderJeonse();
+    if (window.scrollY > 0) window.scrollTo({ top: 0, behavior: 'auto' });
+    updateBar();
+  }
+
+  var currentMode = 'buy';
+
+  function updateBar() {
+    var hero = document.querySelector(currentMode === 'buy' ? '#panel-buy .hero' : '#panel-jeonse .hero');
+    if (!hero) return;
+    var r = hero.getBoundingClientRect();
+    var visible = r.bottom > 90 && r.top < window.innerHeight - 20;
+    $('bbar').hidden = visible;
+    if (currentMode === 'buy') {
+      setText('bb-l', '최대 가능 매수가');
+      var max = last.buy ? last.buy.r.maxPrice : 0;
+      setText('bb-v', max > 0 ? fmtWon(max) : '0원');
+    } else {
+      setText('bb-l', '전세가율');
+      setText('bb-v', last.jeonse ? (last.jeonse.r.ratio * 100).toFixed(1) + '% · ' + last.jeonse.r.signal.label : '—');
+    }
+  }
+
+  function refresh() {
+    if (currentMode === 'buy') renderBuy(); else renderJeonse();
+    updateBar();
+  }
+
+  function init() {
+    bindMoneyInputs();
+    ['b-cash', 'b-income', 'b-existing', 'b-target', 'j-deposit', 'j-market', 'j-cash', 'j-income', 'j-existing'].forEach(function (id) {
+      var el = $(id); if (el) formatMoney(el);
+    });
+    ['b-cash', 'b-income', 'b-existing', 'b-target', 'j-deposit', 'j-market', 'j-cash', 'j-income', 'j-existing'].forEach(function (id) {
+      moneyHint(id, id + '-h');
+    });
+    setText('b-rate-v', readRate('b-rate').toFixed(1));
+    setText('j-rate-v', readRate('j-rate').toFixed(1));
+    refresh();
+  }
+
+  window.JGCalc = {
+    RULES: RULES, COMPLEXES: COMPLEXES,
+    num: num, fmtWon: fmtWon, ltvRatio: ltvRatio, priceCap: priceCap,
+    dsrMaxLoan: dsrMaxLoan, monthlyPayment: monthlyPayment,
+    acquisitionCost: acquisitionCost, brokerage: brokerage, priceDetail: priceDetail,
+    maxPurchase: maxPurchase, jeonseSafe: jeonseSafe, mode1: mode1, mode2: mode2
+  };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+</body>
+</html>
