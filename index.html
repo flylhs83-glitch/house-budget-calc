@@ -36,6 +36,14 @@ h1{font-size:22px;line-height:1.3;letter-spacing:-.025em;margin:9px 0 5px;font-w
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 15px;margin-bottom:10px}
 .card>h2{font-size:12.5px;font-weight:700;color:#40506A;letter-spacing:.01em;margin:0 0 13px}
 .card>h2 span{font-weight:600;color:#94A0B2;margin-left:5px;font-size:11.5px}
+.ch{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 13px;min-width:0}
+.ch>h2{font-size:12.5px;font-weight:700;color:#40506A;letter-spacing:.01em;margin:0;flex:1 1 auto;min-width:0}
+.ch>h2 span{font-weight:600;color:#94A0B2;margin-left:5px;font-size:11.5px}
+.reset{appearance:none;flex:0 0 auto;border:1px solid #D9E1EB;background:#F5F7FA;color:#4C5B71;font:inherit;
+  font-size:11px;font-weight:700;letter-spacing:-.01em;padding:5px 9px;border-radius:8px;cursor:pointer;
+  white-space:nowrap;line-height:1.35}
+.reset:active{background:#E7ECF3;border-color:#C9D4E1}
+.reset:focus-visible{outline:2px solid var(--emerald);outline-offset:1px}
 .hero{background:var(--navy);border-radius:18px;padding:20px 18px 18px;color:#fff;margin-bottom:11px}
 .hero .lbl{font-size:11.5px;font-weight:600;color:#9FB1C9;letter-spacing:.06em}
 .hero .lbl-note{font-size:10.5px;font-weight:500;color:#8CA0BA;letter-spacing:-.01em;margin:4px 0 0;line-height:1.4}
@@ -162,7 +170,7 @@ footer .disc{margin:10px 0 0;padding-top:9px;border-top:1px solid var(--line-sof
   <!-- ================= 모드 1 ================= -->
   <section id="panel-buy">
     <div class="card">
-      <h2>내 조건<span>만원 단위로 입력</span></h2>
+      <div class="ch"><h2>내 조건<span>만원 단위로 입력</span></h2><button type="button" class="reset" data-reset="all" aria-label="모든 조건 초기화">전체 초기화</button></div>
 
       <div class="field">
         <div class="fh"><label for="b-cash">매수에 쓸 자기자금</label><span class="hint" id="b-cash-h">—</span></div>
@@ -290,7 +298,7 @@ footer .disc{margin:10px 0 0;padding-top:9px;border-top:1px solid var(--line-sof
   <!-- ================= 모드 2 ================= -->
   <section id="panel-jeonse" hidden>
     <div class="card">
-      <h2>내 조건<span>만원 단위로 입력</span></h2>
+      <div class="ch"><h2>내 조건<span>만원 단위로 입력</span></h2><button type="button" class="reset" data-reset="all" aria-label="모든 조건 초기화">전체 초기화</button></div>
 
       <div class="field">
         <div class="fh"><label for="j-deposit">목표 전세 보증금</label><span class="hint" id="j-deposit-h">—</span></div>
@@ -730,6 +738,10 @@ footer .disc{margin:10px 0 0;padding-top:9px;border-top:1px solid var(--line-sof
   };
   var last = { buy: null, jeonse: null };
 
+  var MONEY_IDS = ['b-cash', 'b-income', 'b-existing', 'b-target', 'j-deposit', 'j-market', 'j-cash', 'j-income', 'j-existing'];
+  var RATE_IDS = ['b-rate', 'j-rate'];
+  var DEFAULTS = null;
+
   function $(id) { return document.getElementById(id); }
   function setText(id, t) { var el = $(id); if (el) el.textContent = t; }
   function show(id, on) { var el = $(id); if (el) el.classList.toggle('on', !!on); }
@@ -1047,8 +1059,53 @@ footer .disc{margin:10px 0 0;padding-top:9px;border-top:1px solid var(--line-sof
   }
 
   /* ---------- 이벤트 ---------- */
+  /* ---------- 전체 초기화 ---------- */
+  function captureDefaults() {
+    var money = {}, rates = {};
+    MONEY_IDS.forEach(function (id) { var el = $(id); if (el) money[id] = el.value; });
+    RATE_IDS.forEach(function (id) { var el = $(id); if (el) rates[id] = el.value; });
+    var grp = {};
+    Object.keys(group).forEach(function (g) { grp[g] = group[g]; });
+    DEFAULTS = { money: money, rates: rates, group: grp };
+  }
+
+  function setChoice(groupId, value) {
+    group[groupId] = value;
+    var box = document.querySelector('.choice[data-group="' + groupId + '"]');
+    if (!box) return;
+    box.querySelectorAll('button[data-v]').forEach(function (b) {
+      b.classList.toggle('on', b.getAttribute('data-v') === value);
+    });
+  }
+
+  function resetAll() {
+    if (!DEFAULTS) captureDefaults();
+    MONEY_IDS.forEach(function (id) {
+      var el = $(id);
+      if (!el) return;
+      el.value = DEFAULTS.money[id] == null ? '' : DEFAULTS.money[id];
+      formatMoney(el);
+      moneyHint(id, id + '-h');
+    });
+    RATE_IDS.forEach(function (id) {
+      var el = $(id);
+      if (!el) return;
+      el.value = DEFAULTS.rates[id];
+      setText(id + '-v', Number(el.value).toFixed(1));
+    });
+    Object.keys(DEFAULTS.group).forEach(function (g) { setChoice(g, DEFAULTS.group[g]); });
+    ['b-copy', 'j-copy'].forEach(function (id) {
+      var b = $(id);
+      if (!b) return;
+      var label = b.getAttribute('data-label');
+      if (label) { b.textContent = label; b.removeAttribute('data-label'); }
+      b.classList.remove('done');
+    });
+    refresh();
+  }
+
   function bindMoneyInputs() {
-    var ids = ['b-cash', 'b-income', 'b-existing', 'b-target', 'j-deposit', 'j-market', 'j-cash', 'j-income', 'j-existing'];
+    var ids = MONEY_IDS;
     ids.forEach(function (id) {
       var el = $(id);
       if (!el) return;
@@ -1110,6 +1167,9 @@ footer .disc{margin:10px 0 0;padding-top:9px;border-top:1px solid var(--line-sof
     });
     $('b-copy').addEventListener('click', function () { doCopy(buyText(), $('b-copy')); });
     $('j-copy').addEventListener('click', function () { doCopy(jeonseText(), $('j-copy')); });
+    document.querySelectorAll('[data-reset]').forEach(function (btn) {
+      btn.addEventListener('click', function () { resetAll(); });
+    });
   }
 
   function setMode(mode) {
@@ -1150,11 +1210,12 @@ footer .disc{margin:10px 0 0;padding-top:9px;border-top:1px solid var(--line-sof
   }
 
   function init() {
+    captureDefaults();
     bindMoneyInputs();
-    ['b-cash', 'b-income', 'b-existing', 'b-target', 'j-deposit', 'j-market', 'j-cash', 'j-income', 'j-existing'].forEach(function (id) {
+    MONEY_IDS.forEach(function (id) {
       var el = $(id); if (el) formatMoney(el);
     });
-    ['b-cash', 'b-income', 'b-existing', 'b-target', 'j-deposit', 'j-market', 'j-cash', 'j-income', 'j-existing'].forEach(function (id) {
+    MONEY_IDS.forEach(function (id) {
       moneyHint(id, id + '-h');
     });
     setText('b-rate-v', readRate('b-rate').toFixed(1));
@@ -1167,7 +1228,8 @@ footer .disc{margin:10px 0 0;padding-top:9px;border-top:1px solid var(--line-sof
     num: num, fmtWon: fmtWon, ltvRatio: ltvRatio, priceCap: priceCap,
     dsrMaxLoan: dsrMaxLoan, monthlyPayment: monthlyPayment,
     acquisitionCost: acquisitionCost, brokerage: brokerage, priceDetail: priceDetail,
-    maxPurchase: maxPurchase, jeonseSafe: jeonseSafe, mode1: mode1, mode2: mode2
+    maxPurchase: maxPurchase, jeonseSafe: jeonseSafe, mode1: mode1, mode2: mode2,
+    resetAll: resetAll, DEFAULTS: function () { return DEFAULTS; }
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
