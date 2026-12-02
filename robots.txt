@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://flylhs83-glitch.github.io/house-budget-calc/sitemap.xml
